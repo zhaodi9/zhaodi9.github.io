@@ -1,0 +1,6 @@
+{
+  "name":"mahu-blog",
+  "private":true,
+  "scripts":{"build":"node build.mjs"},
+  "dependencies":{"@primer/octicons":"19.43.0","marked":"18.4.0"}
+}
