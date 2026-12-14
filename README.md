@@ -17,7 +17,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ## 换成自己的内容
 
 - 编辑 profile.json 里的昵称、简介、所在地和关于页。github 留空时隐藏链接，填 GitHub 用户名即可展示。替换示例文章时也要更新关于页中的链接。
-- 头像位于 assets/avatar.png。首页贪吃蛇由 assets/snake.js 控制，绿色格子是装饰，最高分保存在当前浏览器。
+- 头像位于 assets/portrait.jpg，顶栏和浏览器标签共用 assets/d-mark.svg。首页贪吃蛇由 assets/snake.js 控制，绿色格子是装饰，最高分保存在当前浏览器。
 - posts 中每个 Markdown 文件生成一个同名 HTML 页面，使用小写英文、数字和连字符命名，避开 index、archive、about、tags。前三行分别写标题、发布日期和摘要，空一行后写正文。日期按年月日降序排列，所有文件都会发布，包括未来日期和草稿。仅使用可信 Markdown，正文支持 HTML。
 
 ```markdown

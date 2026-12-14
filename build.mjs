@@ -19,37 +19,52 @@ const pill=t=>`<a class="pill" href="tags.html#${encodeURIComponent(t)}">${esc(t
 const nav=[['index','home','首页'],['archive','archive','归档'],['tags','tag','标签'],['about','person','关于']]
 const brand=esc(p.siteTitle)
 const browserTitle = esc(p.browserTitle || p.siteTitle)
+const [opening, ...rest] = p.bio.split('，')
+const signature = rest.length
+  ? `<strong>${esc(opening)}<svg aria-hidden="true" width="22" height="20" viewBox="0 0 22 20">
+       <path d="M7 3h2v4h2v2h4v2h-4v2H9v4H7v-4H5v-2H1V9h4V7h2z"/>
+       <path d="M17 0h2v2h2v2h-2v2h-2V4h-2V2h2zM16 15h2v2h-2z" opacity=".72"/>
+     </svg></strong>${esc(rest.join('，'))}`
+  : esc(p.bio)
 mkdirSync('dist',{recursive:true})
 const write=(file,content)=>writeFileSync('dist/'+file,content)
 cpSync('assets','dist/assets',{recursive:true,filter:path=>!path.endsWith('/hills.png')})
 cpSync('node_modules/@primer/octicons/LICENSE','dist/assets/octicons-license.txt')
 // Change asset URLs when their contents change, including in local previews.
 const versioned = name => 'assets/'+name+'?v='+createHash('sha256').update(read('assets/'+name)).digest('hex').slice(0,12)
+const brandIcon = versioned('d-mark.svg')
 const styles = versioned('style.css')
 const appScript = versioned('app.js')
 const gameScript = versioned('snake.js')
 function page(id,title,content){
 write(id+'.html',`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title?esc(title)+' · ':''}${browserTitle}</title><link rel="icon" href="assets/avatar.png">
+<title>${title?esc(title)+' · ':''}${browserTitle}</title><link rel="icon" type="image/svg+xml" href="${brandIcon}">
 <link rel="alternate" type="application/rss+xml" href="feed.xml"><link rel="stylesheet" href="${styles}">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
 <script defer src="${appScript}"></script></head>
-<body><header><div class="wrap bar"><a class="brand" href="index.html"><span>&gt;_</span>${brand}</a>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img class="brand-mark" src="${brandIcon}" width="27" height="27" alt="">${brand}</a>
 <nav>${nav.map(([key,i,label])=>`<a href="${key}.html" ${key===id?'aria-current="page"':''}>${icon(i)}${label}</a>`).join('')}</nav>
 <button class="search" aria-label="搜索文章">${icon('search')}<span>搜索文章…</span><kbd>/</kbd></button>
 <button class="theme" aria-label="切换明暗主题">${icon('moon')}${icon('sun')}</button></div></header>
-<div class="wrap layout"><aside><div class="author-card"><div class="profile"><div class="portrait"><img alt="${esc(p.name)}" src="assets/avatar.png"><span title="写作中">☕</span></div>
-<div><strong>${esc(p.name)}</strong></div></div>
-<p>${esc(p.bio)}</p>
-<div class="info">${icon('location')}${esc(p.location)}</div>
-${p.github?`<a class="info" href="https://github.com/${encodeURIComponent(p.github)}">${icon('mark-github')}@${esc(p.github)}</a>`:''}
-<button class="subscribe">${icon('rss')}订阅博客</button></div>
+<div class="wrap layout"><aside>
+  <section class="author-card" aria-label="作者简介">
+    <img class="portrait" alt="${esc(p.name)}" src="assets/portrait.jpg" width="384" height="384">
+    <div class="author-details">
+      <p class="signature">${signature}</p>
+      <div class="author-links">
+        <span class="location">${icon('location')}${esc(p.location)}</span>
+        ${p.github ? `<a href="https://github.com/${encodeURIComponent(p.github)}" aria-label="GitHub 主页">${icon('mark-github')}</a>` : ''}
+        ${p.email ? `<a href="mailto:${esc(p.email)}" aria-label="给我写信">${icon('mail')}</a>` : ''}
+        <button class="subscribe" aria-label="RSS 订阅" aria-haspopup="dialog">${icon('rss')}</button>
+      </div>
+    </div>
+  </section>
 <div class="topics"><h3>${icon('tag')}文章标签</h3>${tags.map(pill).join('')}</div></aside>
 <main>${content}</main></div>
 <footer class="wrap">© ${new Date().getFullYear()} ${brand} <a href="https://pages.github.com/">托管于 GitHub Pages</a></footer>
 <dialog id="find"><div class="input">${icon('search')}<input type="search" placeholder="搜索标题、摘要、标签或正文" aria-label="搜索文章"><button data-close>Esc</button></div><div id="results"></div></dialog>
-<dialog id="rss"><h2>通过 RSS 订阅博客</h2><p>将下方地址添加到你的 RSS 阅读器。</p><input readonly aria-label="订阅地址"><button class="subscribe" id="copy">复制地址</button><button data-close>关闭</button></dialog>
+<dialog id="rss"><h2>通过 RSS 订阅博客</h2><p>将下方地址添加到你的 RSS 阅读器。</p><input readonly aria-label="订阅地址"><button id="copy">复制地址</button><button data-close>关闭</button></dialog>
 <script type="application/json" id="data">${JSON.stringify(posts).replaceAll('<','\\u003c')}</script></body></html>`)
 }
 const meta=x=>`<div class="meta"><span>${icon('calendar')}${x.date}</span><span>${icon('clock')}${x.time} 分钟</span>${x.tags.map(pill).join('')}</div>`

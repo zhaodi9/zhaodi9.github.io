@@ -33,13 +33,13 @@ button{cursor:pointer}button:hover{background:var(--hover)}
 svg{fill:currentColor;flex:none;vertical-align:middle}
 .wrap{width:min(1152px,91%);margin:auto}
 header{background:var(--surface);border-bottom:1px solid var(--line)}
-.bar,nav,.brand,nav a,button,.info,h3,.section,.section a,.section h1,.meta,.meta span,.input,footer,.record{display:flex;align-items:center;gap:8px}
+.bar,nav,.brand,nav a,button,h3,.section,.section a,.section h1,.meta,.meta span,.input,footer,.record{display:flex;align-items:center;gap:8px}
 .bar{height:52px;gap:18px}
 .brand{font-size:20px;letter-spacing:-.6px;font-weight:700;gap:11px}
-.brand span{background:#30343a;color:#fff;font:bold 21px/35px monospace;text-align:center;width:36px;height:35px;border-radius:9px;letter-spacing:-2px;padding-right:3px}
+.brand-mark{display:block;flex:none}
 nav{height:100%;gap:18px;margin-left:38px}
 nav a{padding:0 12px;height:100%;position:relative;font-size:15px}
-nav svg,.info svg,h3 svg,.section h1 svg{color:var(--muted)}
+nav svg,h3 svg,.section h1 svg{color:var(--muted)}
 nav a[aria-current]{font-weight:600}
 nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;left:2px;right:2px;height:3px;border-radius:3px;background:var(--accent)}
 .search,.theme{height:34px;justify-content:center;color:var(--muted)}
@@ -49,15 +49,8 @@ kbd{margin-left:auto;border:1px solid var(--line);border-radius:4px;line-height:
 .theme svg,.section h1 svg{width:19px;height:19px}
 [data-theme=dark] .octicon-moon,:root:not([data-theme=dark]) .octicon-sun{display:none}
 .layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:clamp(32px,4vw,64px);margin-top:36px;min-height:75vh}
-.portrait{position:relative;width:116px;margin:0 0 15px}
-.portrait img{display:block;border-radius:25%;width:100%;border:4px solid var(--surface)}
-.portrait span{position:absolute;bottom:-2px;right:-4px;background:var(--bg);border:1px solid var(--line);border-radius:50%;font-size:19px;text-align:center;width:31px;line-height:29px;box-shadow:0 2px 5px #0001}
-strong{font-weight:650}.profile strong{font-size:30px;line-height:1.18;letter-spacing:-1px}
-.handle{color:var(--muted);font:13px/1.8 var(--mono)}
-aside p{margin:14px 0;line-height:1.75}
-.info{font-size:14px;margin-top:6px}
-.subscribe{width:100%;justify-content:center;height:35px;margin:20px 0;font-size:14px;font-weight:550;box-shadow:0 1px 0 #1f23280a}
-.topics{border-top:1px solid var(--line);padding-top:18px}
+strong{font-weight:650}
+#copy{width:100%;justify-content:center;height:35px;margin:20px 0;font-size:14px;font-weight:550}
 h3{font-size:15px;margin:0 0 11px}
 .pill{display:inline-block;border-radius:20px;color:var(--link);background:var(--chip);padding:1px 10px;line-height:21px;font-size:12px;font-weight:500}
 .topics a,.filters a{margin:0 7px 8px 0}
@@ -102,7 +95,7 @@ nav{gap:4px;margin-left:8px}.search{width:165px}
 @media(max-width:700px){
 .wrap{width:91%}.bar{height:auto;flex-wrap:wrap;gap:3px 10px;padding-top:7px}
 nav{order:4;width:100%;justify-content:space-between;height:38px;margin:0}nav a{padding:0 6px;gap:6px;font-size:14px}
-.brand{font-size:18px}.brand span{width:32px;height:31px;line-height:31px}
+.brand{font-size:18px}.brand-mark{width:24px;height:24px}
 .section{margin-top:23px}h2,.section h1{font-size:18px}
 article{padding:18px 0}article p{font-size:14px}.meta{gap:5px;font-size:12px}.meta span{margin-right:5px}.pill{padding:0 8px}
 h1{font-size:25px}.prose{font-size:16px}
@@ -110,12 +103,7 @@ h1{font-size:25px}.prose{font-size:16px}
 @media(max-width:850px){
 .layout{display:flex;flex-direction:column;gap:28px}
 main{order:-1;min-width:0}
-aside{display:block;border-top:1px solid var(--line);padding-top:24px}
-.profile{display:flex;align-items:center;gap:15px}
-.portrait{width:68px;margin:0}
-.portrait span,.topics{display:none}
-.profile strong{font-size:20px}.handle{font-size:15px}
-.subscribe{max-width:320px}
+.topics{display:none}
 }
 .arcade {
   --console: var(--surface);
@@ -175,34 +163,89 @@ aside{display:block;border-top:1px solid var(--line);padding-top:24px}
 @media(max-width:380px){.controls h2 svg,#play svg{display:none}}
 
 /* Profile and reading layout */
-.author-card {
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 23px;
-  background: var(--surface);
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.225;
+  object-fit: cover;
+  object-position: 50% 36%;
+  border-radius: 14px;
+}
+.author-details { container-type: inline-size; }
+.signature {
+  margin: 18px 0 9px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.signature strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font: 700 23px/1.35 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  letter-spacing: .07em;
+  color: var(--ink);
+}
+.signature svg { color: var(--accent); }
+@container (max-width: 218px) {
+  .signature { font-size: 13px; }
+}
+.author-links, .location {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+}
+.location {
+  margin-right: auto;
+  gap: 5px;
+  font-size: 13px;
+}
+.author-links :is(a, button) {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
 }
-.author-card::before {
-  content: "";
+.author-links :is(a, button) svg { width: 18px; height: 18px; }
+.author-links :is(a, button):is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--chip);
+}
+.author-links [aria-label]::after {
+  content: attr(aria-label);
   position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  height: 76px;
-  background-color: var(--chip);
-  background-image: radial-gradient(circle, var(--line) 1.5px, transparent 1.5px);
-  background-size: 9px 9px;
-}
-.author-card .subscribe {
-  margin: 18px 0 0;
-  background: var(--link);
+  z-index: 2;
+  bottom: calc(100% + 5px);
+  right: 0;
+  white-space: nowrap;
+  padding: 4px 9px;
   color: var(--surface);
-  border-color: transparent;
+  background: var(--ink);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+  visibility: hidden;
 }
-.author-card .subscribe:hover { filter: brightness(1.12); }
-.info { color: var(--muted); }
-.topics { margin: 20px 6px 0; border: 0; padding-top: 0; }
+.author-links :focus-visible::after { visibility: visible; }
+@media (hover: hover) {
+  .author-links :hover::after { visibility: visible; }
+}
+.topics {
+  margin-top: 17px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
 .topics h3 { margin-bottom: 12px; }
 .pill { border-radius: 6px; padding-inline: 8px; }
 .section { margin-top: 32px; padding-bottom: 14px; }
@@ -233,9 +276,21 @@ aside{display:block;border-top:1px solid var(--line);padding-top:24px}
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .arcade :focus-visible { outline-color: var(--link); }
 @media (max-width: 850px) {
-  .author-card { padding: 18px; }
-  .author-card::before { height: 0; }
-  aside { border: 0; padding-top: 0; }
+  .author-card {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding: 20px 0;
+  }
+  .portrait { width: clamp(80px, 23vw, 108px); aspect-ratio: 1; flex: none; }
+  .author-details { flex: 1; min-width: 0; }
+  .signature { margin: 0 0 3px; }
+  .signature strong { font-size: 20px; margin-bottom: 4px; }
+  .author-links { flex-wrap: wrap; margin-right: -8px; }
+  .author-links :is(a, button) { width: 40px; height: 40px; }
+  main > .entry:last-child { border-bottom: 0; }
+  .layout { gap: 8px; }
 }
 @media (max-width: 560px) {
   .entry:not([hidden]) { display: block; padding: 18px 0; }
